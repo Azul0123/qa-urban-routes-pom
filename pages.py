@@ -55,6 +55,12 @@ class UrbanRoutesPage:
     def set_to(self, address):
         self.driver.find_element(*self.to_field).send_keys(address)
 
+    def get_from(self):
+        return self.driver.find_element(*self.from_field).get_attribute("value")
+
+    def get_to(self):
+        return self.driver.find_element(*self.to_field).get_attribute("value")
+
     # Seleccionar tarifa Comfort
     def select_comfort(self):
         self.driver.find_element(*self.comfort_tariff).click()
